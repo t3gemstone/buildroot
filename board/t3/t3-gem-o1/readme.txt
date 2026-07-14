@@ -4,8 +4,26 @@ T3 Gemstone O1 (AM67A) Buildroot Support
 How to build
 ============
 
-$ make t3_gem_o1_defconfig
-$ make
+Three image types are available:
+
+  Base image (existing configuration):
+    $ make t3_gem_o1_defconfig
+    $ make
+
+  Minimal image (base configuration, board-branded):
+    $ make t3_gem_o1_minimal_defconfig
+    $ make
+
+  Kiosk image (WPE WebKit browser shown fullscreen at boot):
+    $ make t3_gem_o1_kiosk_defconfig
+    $ make
+
+The Kiosk image boots directly into a fullscreen web browser using
+cog (WPE WebKit) on top of the cage Wayland compositor, displaying a
+local landing page at /usr/share/kiosk/index.html. Rendering uses
+software rasterization (Mesa llvmpipe), as the AM67A GPU requires a
+proprietary driver not yet integrated. GPU-accelerated rendering is
+left as future work.
 
 How to write the SD card
 ========================
