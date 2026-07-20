@@ -1,3 +1,15 @@
+Fix binman importlib usage for modern Python
+
+The binman `control.py` used `pkg_resources.resource_string()` and
+`pkg_resources.resource_listdir()` which are not ideal on newer Python
+versions. Replace usage with the `importlib.resources` API which is the
+recommended approach in recent Python releases. This avoids runtime
+errors when `pkg_resources` is not available or when the packaged
+resources are accessed differently.
+
+Signed-off-by: Selman Çetin <selman.cetin@t3gemstone.org>
+
+---
 diff --git a/tools/binman/control.py.orig b/tools/binman/control.py
 index e73c598298..7ce325ec5e 100644
 --- a/tools/binman/control.py
